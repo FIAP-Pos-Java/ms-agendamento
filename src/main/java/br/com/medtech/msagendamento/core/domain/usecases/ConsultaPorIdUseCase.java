@@ -1,6 +1,6 @@
-package br.com.medtech.msagendamento.domain.usecases;
+package br.com.medtech.msagendamento.core.domain.usecases;
 
-import br.com.medtech.msagendamento.domain.entities.Consulta;
+import br.com.medtech.msagendamento.core.domain.entities.Consulta;
 
 public class ConsultaPorIdUseCase {
 

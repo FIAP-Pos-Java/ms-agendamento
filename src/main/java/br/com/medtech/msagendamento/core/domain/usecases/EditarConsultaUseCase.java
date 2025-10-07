@@ -1,4 +1,4 @@
-package br.com.medtech.msagendamento.domain.usecases;
+package br.com.medtech.msagendamento.core.domain.usecases;
 
 public class EditarConsultaUseCase {
 

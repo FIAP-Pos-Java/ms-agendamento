@@ -1,4 +1,4 @@
-package br.com.medtech.msagendamento.domain.entities;
+package br.com.medtech.msagendamento.core.domain.entities;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -59,4 +59,43 @@ public class Consulta {
         }
     }
 
+    public UUID getId() {
+        return id;
+    }
+
+    public void setId(UUID id) {
+        this.id = id;
+    }
+
+    public LocalDateTime getDataHora() {
+        return dataHora;
+    }
+
+    public void setDataHora(LocalDateTime dataHora) {
+        this.dataHora = dataHora;
+    }
+
+    public StatusDaConsulta getStatus() {
+        return status;
+    }
+
+    public void setStatus(StatusDaConsulta status) {
+        this.status = status;
+    }
+
+    public UUID getMedicoId() {
+        return medicoId;
+    }
+
+    public void setMedicoId(UUID medicoId) {
+        this.medicoId = medicoId;
+    }
+
+    public UUID getPacienteId() {
+        return pacienteId;
+    }
+
+    public void setPacienteId(UUID pacienteId) {
+        this.pacienteId = pacienteId;
+    }
 }
