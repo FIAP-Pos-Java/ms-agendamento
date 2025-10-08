@@ -39,4 +39,17 @@ public class ConsultaResource {
         this.agendamentoPublisherService.cancelarAgendamentoConsulta(consultaDTO);
         return ResponseEntity.status(204).build();
     }
+
+    /*@Autowired
+    DataRepository repository;
+
+    @PostMapping(
+            consumes = MediaType.APPLICATION_JSON_VALUE,
+            produces = MediaType.APPLICATION_JSON_VALUE
+    )
+    public ResponseEntity<Void> agendarConsulta(@RequestBody NovaConsultaDTO novaConsulta) {
+        ConsultaController consultaController = ConsultaController.create(repository);
+        consultaController.agendarConsulta(novaConsulta);
+        return ResponseEntity.status(201).build();
+    }*/
 }

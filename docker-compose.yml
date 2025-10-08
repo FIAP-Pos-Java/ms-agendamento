@@ -5,6 +5,8 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: medtech
+    networks:
+      - medtech-network
     ports:
       - "3306:3306"
     volumes:
@@ -14,14 +16,16 @@ services:
     image: rabbitmq:4.1.4-management
     container_name: rabbitmq
     restart: always
+    networks:
+      - medtech-network
     ports:
       - 5672:5672
       - 15672:15672
     volumes:
-      - ./dados:/var/lib/rabbitmq/
+      - rabbitmq_data:/var/lib/rabbitmq
     environment:
       - RABBITMQ_DEFAULT_USER=user
-      - RABBITMQ_DEFAULT_PASS=senha
+      - RABBITMQ_DEFAULT_PASS=1234
 
   agendamento:
     build:
@@ -29,13 +33,22 @@ services:
       dockerfile: Dockerfile
     container_name: agendamento_medtech
     depends_on:
-      - mysql
-      - rabbitmq
+      mysql:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_started
+    networks:
+      - medtech-network
     ports:
       - "8080:8080"
+      - "5005:5005"
     environment:
+      JAVA_TOOL_OPTIONS: -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/medtech
       SPRING_DATASOURCE_USERNAME: root
       SPRING_DATASOURCE_PASSWORD: root
 volumes:
   mysql_data:
+networks:
+  medtech-network:
+    driver: bridge
