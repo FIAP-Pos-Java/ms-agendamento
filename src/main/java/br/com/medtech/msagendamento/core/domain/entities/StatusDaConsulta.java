@@ -4,6 +4,6 @@ public enum StatusDaConsulta {
 
     AGENDADA,
     CANCELADA,
-    REALIZADA;
+    EDITADA;
 
 }
