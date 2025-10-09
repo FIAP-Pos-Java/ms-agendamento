@@ -1,22 +1,37 @@
 package br.com.medtech.msagendamento.infrastructure.rabbitmq.consumer;
 
-import br.com.medtech.msagendamento.core.controllers.ConsultaController;
-import br.com.medtech.msagendamento.core.dtos.NovaConsultaDTO;
+import br.com.medtech.msagendamento.core.dtos.ConsultaDTO;
+import br.com.medtech.msagendamento.core.dtos.NotificacaoDTO;
 import br.com.medtech.msagendamento.infrastructure.configuration.RabbitMQConfig;
-import br.com.medtech.msagendamento.infrastructure.data.DataRepository;
+import br.com.medtech.msagendamento.infrastructure.rabbitmq.producer.NotificacaoPublisherService;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Component
 public class AgendamentoConsumer {
+    private  final NotificacaoPublisherService notificacaoPublisherService;
 
-    @Autowired
-    DataRepository repository;
+    public AgendamentoConsumer(NotificacaoPublisherService notificacaoPublisherService) {
+        this.notificacaoPublisherService = notificacaoPublisherService;
+    }
 
-    @RabbitListener(queues = RabbitMQConfig.QUEUE_AGENDAMENTO)
-    public void receberAgendamento(NovaConsultaDTO novaConsultaDTO) {
-        ConsultaController consultaController = ConsultaController.create(repository);
-        consultaController.agendarConsulta(novaConsultaDTO);
+    @RabbitListener(queues = RabbitMQConfig.QUEUE_MEDTECH_CORE_AGENDADA)
+    public void receberAgendamento(ConsultaDTO consultaDTO) {
+        notificacaoPublisherService.enviarNotificacao(new NotificacaoDTO(
+                consultaDTO.pacienteId(),
+                consultaDTO.medicoId(),
+                consultaDTO.dataConsulta(),
+                consultaDTO.status()
+        ));
+    }
+
+    @RabbitListener(queues = RabbitMQConfig.QUEUE_MEDTECH_CORE_CANCELADA)
+    public void receberCancelamento(ConsultaDTO consultaDTO) {
+        notificacaoPublisherService.enviarNotificacaoCancelada(new NotificacaoDTO(
+                consultaDTO.pacienteId(),
+                consultaDTO.medicoId(),
+                consultaDTO.dataConsulta(),
+                consultaDTO.status()
+        ));
     }
 }
