@@ -16,10 +16,10 @@ public class AgendamentoPublisherService {
     }
 
     public void enviarAgendamentoConsulta(NovaConsultaDTO novaConsultaDTO) {
-        rabbitTemplate.convertAndSend(RabbitMQConfig.EXCHANGE_NAME, novaConsultaDTO);
+        rabbitTemplate.convertAndSend(RabbitMQConfig.EXCHANGE_NAME, "", novaConsultaDTO);
     }
 
     public void cancelarAgendamentoConsulta(ConsultaDTO consultaDTO) {
-        rabbitTemplate.convertAndSend(RabbitMQConfig.EXCHANGE_NAME, consultaDTO);
+        rabbitTemplate.convertAndSend(RabbitMQConfig.EXCHANGE_NAME, "", consultaDTO);
     }
 }
