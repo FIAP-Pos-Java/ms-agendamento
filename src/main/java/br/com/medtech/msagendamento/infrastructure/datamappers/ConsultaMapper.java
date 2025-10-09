@@ -8,7 +8,7 @@ public final class ConsultaMapper {
     public static Consulta toEntity (ConsultaDTO consultaDTO) {
         return new Consulta(
                 consultaDTO.id(),
-                consultaDTO.dataHora(),
+                consultaDTO.dataConsulta(),
                 consultaDTO.status(),
                 consultaDTO.medicoId(),
                 consultaDTO.pacienteId()
