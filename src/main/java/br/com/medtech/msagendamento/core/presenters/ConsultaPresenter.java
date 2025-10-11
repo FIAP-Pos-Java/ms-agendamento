@@ -8,9 +8,10 @@ public final class ConsultaPresenter {
 
     public static NovaConsultaDTO novaConsultaParaDTO(Consulta consulta) {
         return new NovaConsultaDTO(
-            consulta.getDataHora(),
+            consulta.getId(),
             consulta.getMedicoId(),
-            consulta.getPacienteId()
+            consulta.getPacienteId(),
+            consulta.getDataHora()
         );
     }
 

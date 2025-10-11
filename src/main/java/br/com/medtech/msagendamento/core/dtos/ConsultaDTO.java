@@ -8,7 +8,7 @@ import java.util.UUID;
 
 public record ConsultaDTO(
         UUID id,
-        @JsonFormat(pattern = "dd/MM/yyyy HH:mm") LocalDateTime dataConsulta,
+        LocalDateTime dataConsulta,
         StatusDaConsulta status,
         UUID medicoId,
         UUID pacienteId

@@ -1,4 +1,4 @@
-package br.com.medtech.msagendamento.core.dtos;
+package br.com.medtech.msagendamento.infrastructure.dtos;
 
 import br.com.medtech.msagendamento.core.domain.entities.StatusDaConsulta;
 import com.fasterxml.jackson.annotation.JsonFormat;
