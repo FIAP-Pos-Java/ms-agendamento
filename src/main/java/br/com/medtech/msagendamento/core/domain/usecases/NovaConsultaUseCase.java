@@ -24,6 +24,6 @@ public class NovaConsultaUseCase {
     }
 
     private Consulta criarNovaConsulta(NovaConsultaDTO dto) {
-        return new Consulta(Generator.generateId(), dto.dataHora(), StatusDaConsulta.AGENDADA, dto.medicoId(), dto.pacienteId());
+        return new Consulta(Generator.generateId(), dto.dataConsulta(), StatusDaConsulta.AGENDADA, dto.medicoId(), dto.pacienteId());
     }
 }

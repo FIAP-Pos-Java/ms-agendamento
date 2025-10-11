@@ -15,7 +15,7 @@ import java.util.UUID;
 @Entity
 @AllArgsConstructor
 @NoArgsConstructor
-@Table(name="consultas")
+@Table(name="tb_consulta_agendamento")
 public class Consulta {
 
     @Id

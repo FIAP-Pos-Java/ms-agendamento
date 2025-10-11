@@ -4,8 +4,9 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 public record NovaConsultaDTO(
-        LocalDateTime dataHora,
+        UUID consultaId,
         UUID medicoId,
-        UUID pacienteId
+        UUID pacienteId,
+        LocalDateTime dataConsulta
     ) {
 }

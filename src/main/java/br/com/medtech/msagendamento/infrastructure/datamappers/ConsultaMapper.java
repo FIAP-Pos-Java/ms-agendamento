@@ -1,6 +1,7 @@
 package br.com.medtech.msagendamento.infrastructure.datamappers;
 
 import br.com.medtech.msagendamento.core.dtos.ConsultaDTO;
+import br.com.medtech.msagendamento.infrastructure.dtos.NotificacaoDTO;
 import br.com.medtech.msagendamento.infrastructure.data.Consulta;
 
 public final class ConsultaMapper {
@@ -12,6 +13,15 @@ public final class ConsultaMapper {
                 consultaDTO.status(),
                 consultaDTO.medicoId(),
                 consultaDTO.pacienteId()
+        );
+    }
+
+    public static NotificacaoDTO nototificacaoToConsultaDTO(ConsultaDTO consultaDTO) {
+        return new NotificacaoDTO(
+                consultaDTO.pacienteId(),
+                consultaDTO.medicoId(),
+                consultaDTO.dataConsulta(),
+                consultaDTO.status()
         );
     }
 }
